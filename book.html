@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book | Kamalesh Residency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe&family=DM+Serif+Text&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .top-bar {
+      background-color: var(--bg-warm);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 0;
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-title {
+      font-family: "DM Serif Text", serif;
+      font-size: 1.75rem;
+      color: var(--brand-primary);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 32px;
+      align-items: start;
+      padding: 40px 0 64px;
+    }
+    .room-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .room-top {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+      align-items: center;
+    }
+    .room-top img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+    .room-top h2 {
+      font-family: "DM Serif Text", serif;
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+    .amenities-list {
+      margin: 10px 0 14px 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .room-bottom {
+      background: var(--bg-warm);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .price-strike {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .price-current {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+    .btn-select {
+      padding: 10px 20px;
+      background: var(--brand-primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-select:hover {
+      background: var(--brand-dark);
+    }
+    .summary-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 24px;
+    }
+    .summary-panel h3 {
+      font-family: "DM Serif Text", serif;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      color: var(--brand-primary);
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 0.95rem;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-accent-soft);
+      padding: 14px;
+      border-radius: 10px;
+      margin: 16px 0 20px;
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .booking-layout, .room-top {
+        grid-template-columns: 1fr;
+      }
+      .summary-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container-wrap top-bar-inner">
+      <div>
+        <a href="index.html" class="brand-title">KAMALESH RESIDENCY</a>
+        <p class="brand-sub">Singapore</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html"><img src="logo.png" alt="Kamalesh Hotel Logo" width="110"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-wrap booking-layout">
+    <section id="rooms-list">
+      <article class="room-card" data-room="executive">
+        <div class="room-top">
+          <img src="img5.jpg" alt="Executive Room">
+          <div>
+            <h2>EXECUTIVE</h2>
+            <p><strong>Max Occupancy:</strong> 3 Guests</p>
+            <p><strong>Amenities:</strong></p>
+            <ul class="amenities-list">
+              <li>24 Hrs In-Room Dining</li>
+              <li>Air Conditioning</li>
+              <li>TV</li>
+              <li>Hot / Cold Water</li>
+            </ul>
+            <p>From <strong data-price="rate"></strong> / night</p>
+          </div>
+        </div>
+        <div class="room-bottom">
+          <div>
+            <strong>Best Rate with Breakfast</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Deal – Last Minute KR'S Best Rate (30% off)</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="price-strike" data-price="strike"></div>
+            <div class="price-current"><span data-price="rate"></span> / Night</div>
+          </div>
+          <button class="btn-select" onclick="selectRoom('executive')">BOOK +</button>
+        </div>
+      </article>
+
+      <article class="room-card" data-room="deluxe">
+        <div class="room-top">
+          <img src="img6.jpg" alt="Deluxe Room">
+          <div>
+            <h2>DELUXE</h2>
+            <p><strong>Max Occupancy:</strong> 4 Guests</p>
+            <p><strong>Amenities:</strong></p>
+            <ul class="amenities-list">
+              <li>24 Hrs In-Room Dining</li>
+              <li>Air Conditioning</li>
+              <li>TV</li>
+              <li>24 × 7 Security</li>
+              <li>Hot / Cold Water</li>
+            </ul>
+            <p>From <strong data-price="rate"></strong> / night</p>
+          </div>
+        </div>
+        <div class="room-bottom">
+          <div>
+            <strong>Best Rate with Breakfast</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Deal – Last Minute KR'S Best Rate (30% off)</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="price-strike" data-price="strike"></div>
+            <div class="price-current"><span data-price="rate"></span> / Night</div>
+          </div>
+          <button class="btn-select" onclick="selectRoom('deluxe')">BOOK +</button>
+        </div>
+      </article>
+
+      <article class="room-card" data-room="presidential">
+        <div class="room-top">
+          <img src="img6.jpg" alt="Presidential Suite">
+          <div>
+            <h2>PRESIDENTIAL SUITE</h2>
+            <p><strong>Max Occupancy:</strong> 4 Guests</p>
+            <p><strong>Amenities:</strong></p>
+            <ul class="amenities-list">
+              <li>24 Hrs In-Room Dining</li>
+              <li>Air Conditioning</li>
+              <li>Laundry Service</li>
+              <li>TV</li>
+              <li>24 × 7 Security</li>
+              <li>Hot / Cold Water</li>
+            </ul>
+            <p>From <strong data-price="rate"></strong> / night</p>
+          </div>
+        </div>
+        <div class="room-bottom">
+          <div>
+            <strong>Best Rate with Breakfast</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Deal – Last Minute KR'S Best Rate (30% off)</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="price-strike" data-price="strike"></div>
+            <div class="price-current"><span data-price="rate"></span> / Night</div>
+          </div>
+          <button class="btn-select" onclick="selectRoom('presidential')">BOOK +</button>
+        </div>
+      </article>
+    </section>
+
+    <aside id="booking-summary" class="summary-panel" style="display:none;">
+      <h3>Booking Summary</h3>
+      <div class="form-group form-row-2">
+        <div>
+          <label for="adults-select">Adults (&gt;10 yrs)</label>
+          <select id="adults-select" onchange="updateSummary()">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div>
+          <label for="children-select">Children (&lt;10 yrs)</label>
+          <select id="children-select" onchange="updateSummary()">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      </div>
+
+      <h4 id="sum-room-name" style="margin:12px 0 8px;">EXECUTIVE</h4>
+      <div class="summary-line">
+        <span id="sum-label">Room Rate (1 Night)</span>
+        <span>
+          <span id="sum-strike" class="price-strike">INR 5,999.00</span>
+          <strong id="sum-rate">INR 4,199.00</strong>
+        </span>
+      </div>
+      <div class="summary-line">
+        <span>GST (5%)</span>
+        <span id="sum-gst">INR 209.95</span>
+      </div>
+
+      <div class="summary-total">
+        <div>
+          <div>GRAND TOTAL</div>
+          <small style="font-weight:400;color:var(--text-muted);">Inclusive of taxes</small>
+        </div>
+        <div id="sum-total">INR 4,408.95</div>
+      </div>
+
+      <p id="guest-warning" role="alert" style="color:#9b1c1c;margin-bottom:12px;" hidden></p>
+      <a id="proceed-link" href="bookingdetails.html" class="btn-primary">PROCEED</a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wrap">
+      <p style="text-align:center;">
+        Address: 28 Sentosa Gateway, Singapore 098139 | Phone: +65 9344 9952 | Email: reservation.singapore@kamaleshresidency.com
+      </p>
+      <p class="copyright">Kamalesh Residency Pvt Ltd &copy; 2026. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="rooms.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let currentKey = "executive";
+
+    const today = new Date();
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const checkin = params.get("checkin") || today.toLocaleDateString("en-CA");
+    const checkout = params.get("checkout") || tomorrow.toLocaleDateString("en-CA");
+    const roomCount = Number(params.get("rooms")) || 1;
+    const nights = Math.round((new Date(checkout) - new Date(checkin)) / 86400000);
+    document.getElementById("adults-select").value = params.get("adults") || "2";
+    document.getElementById("children-select").value = params.get("children") || "0";
+
+    function formatINR(amount) {
+      return "INR " + amount.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function selectRoom(key) {
+      currentKey = ROOMS[key] ? key : "executive";
+      document.getElementById("booking-summary").style.display = "block";
+      updateSummary();
+      document.getElementById("booking-summary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function updateSummary() {
+      const room = ROOMS[currentKey];
+      const adults = document.getElementById("adults-select").value;
+      const children = document.getElementById("children-select").value;
+      const base = room.rate * nights * roomCount;
+      const gst = +(base * 0.05).toFixed(2);
+      const total = +(base + gst).toFixed(2);
+
+      document.getElementById("sum-room-name").textContent = room.name;
+      document.getElementById("sum-strike").textContent = formatINR(room.strike * nights * roomCount);
+      document.getElementById("sum-rate").textContent = formatINR(base);
+      document.getElementById("sum-label").textContent = `Rate (Nights: ${nights}, Rooms: ${roomCount})`;
+      document.getElementById("sum-gst").textContent = formatINR(gst);
+      document.getElementById("sum-total").textContent = formatINR(total);
+
+      const nextParams = new URLSearchParams({
+        room: currentKey,
+        adults,
+        children,
+        checkin,
+        checkout,
+        rooms: roomCount
+      });
+      document.getElementById("proceed-link").href = "bookingdetails.html?" + nextParams.toString();
+
+      const maxGuests = room.maxGuests * roomCount;
+      let problem = "";
+      if (!(nights > 0)) {
+        problem = "Check-out must be after check-in. Please search again from the Home page.";
+      } else if (Number(adults) + Number(children) > maxGuests) {
+        problem = `This choice allows up to ${maxGuests} guests. Pick fewer guests, a bigger room or more rooms.`;
+      }
+      const warning = document.getElementById("guest-warning");
+      warning.textContent = problem;
+      warning.hidden = !problem;
+      document.getElementById("proceed-link").style.display = problem ? "none" : "";
+    }
+
+    document.querySelectorAll(".room-card").forEach(card => {
+      const room = ROOMS[card.dataset.room];
+      card.querySelectorAll("[data-price]").forEach(el => {
+        el.textContent = formatINR(room[el.dataset.price]);
+      });
+    });
+
+    if (params.get("room") && ROOMS[params.get("room")]) {
+      selectRoom(params.get("room"));
+    }
+  </script>
+</body>
+</html>

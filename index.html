@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamalesh Residency | Singapore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe&family=DM+Serif+Text&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero-main">
+    <nav class="navbar">
+      <a href="index.html"><img class="logo" src="logo.png" alt="Kamalesh Hotel Logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="book.html">Book</a></li>
+        <li><a href="mybooking.html">My Bookings</a></li>
+        <li class="dropdown">
+          <a href="#destinations">Destinations</a>
+          <div class="dropdown-menu">
+            <div class="dropdown-card">
+              <a href="about.html#history" class="dest-item">
+                <img src="dest1 ooty.jpg" alt="Ooty Resort">
+                <div>
+                  <h4>Ooty</h4>
+                  <p>Escape into nature with serene hillside charm.</p>
+                </div>
+              </a>
+              <a href="about.html#history" class="dest-item">
+                <img src="dest1 goa.jpg" alt="Goa Resort">
+                <div>
+                  <h4>Goa</h4>
+                  <p>Relax in well-appointed rooms near the sea.</p>
+                </div>
+              </a>
+              <a href="about.html#history" class="dest-item">
+                <img src="dest1 madurai.jpg" alt="Madurai Hotel">
+                <div>
+                  <h4>Madurai</h4>
+                  <p>Elegant stays with modern comforts in the temple city.</p>
+                </div>
+              </a>
+              <a href="about.html#history" class="dest-item">
+                <img src="dest1 dubai.jpg" alt="Dubai Restaurants">
+                <div>
+                  <h4>Dubai</h4>
+                  <p>Stylish hospitality in the heart of the city.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="hero-caption">
+      <h1>Kamalesh Residency</h1>
+      <p>Heritage-inspired luxury in the heart of Sentosa, Singapore</p>
+    </div>
+  </header>
+
+  <main class="container-wrap">
+    <section class="overview-section">
+      <div class="overview-text">
+        <p class="section-eyebrow">Welcome to Singapore</p>
+        <h2>Discover an Oasis of Unparalleled Luxury</h2>
+        <p>
+          The Laurus curates timeless journeys, where every detail—rooted in heritage-inspired design and meaningful encounters—reflects a love for story, beauty, and place. Drawing inspiration from the spirit of a well-travelled collector’s home, the resort weaves together art, objects, and textures from diverse eras and cultures. With storied elegance, the interiors blend Peranakan and colonial influences, complemented by tropical motifs that echo Sentosa’s natural charm. Nestled within one of Asia’s most iconic integrated resorts, The Laurus offers a gateway to discovery—from the marine wonders of the Singapore Oceanarium to tranquil nature walks and vibrant dining experiences.
+        </p>
+      </div>
+
+      <aside class="quick-book-card">
+        <h3>Check Availability</h3>
+        <form action="book.html" method="get">
+          <div class="form-group">
+            <label for="hotel">Property</label>
+            <select id="hotel" name="hotel">
+              <option value="Kamalesh Hotel Singapore">Kamalesh Residency, Singapore</option>
+            </select>
+          </div>
+          <div class="form-group form-row-2">
+            <div>
+              <label for="checkin">Check-in</label>
+              <input type="date" id="checkin" name="checkin" required>
+            </div>
+            <div>
+              <label for="checkout">Check-out</label>
+              <input type="date" id="checkout" name="checkout" required>
+            </div>
+          </div>
+          <div class="form-group form-row-3">
+            <div>
+              <label for="rooms">Rooms</label>
+              <select id="rooms" name="rooms">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div>
+              <label for="adults">Adults</label>
+              <select id="adults" name="adults">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div>
+              <label for="children">Children</label>
+              <select id="children" name="children">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">BOOK NOW</button>
+        </form>
+      </aside>
+    </section>
+    
+    <section class="gallery-grid" aria-label="Hotel Gallery">
+      <img src="img1.avif" alt="Lobby lounge">
+      <img src="img7.jpg" alt="Resort courtyard">
+      <img src="img2.avif" alt="Fine dining">
+      <img src="img3.avif" alt="Poolside view">
+      <img src="img5.jpg" alt="Executive room">
+      <img src="img6.jpg" alt="Deluxe suite">
+      <img src="img10.jpg" alt="Spa and wellness">
+      <img src="img9.jpg" alt="Evening exterior">
+    </section>
+  </main>
+
+  <section class="contact-strip">
+    <div class="container-wrap contact-strip-inner">
+      <div>
+        <h3>Contact</h3>
+        <p><strong>Address:</strong> 28 Sentosa Gateway, Singapore 098139</p>
+        <p><strong>Phone:</strong> +65 9344 9952</p>
+      </div>
+      <img src="logo.png" alt="Kamalesh Hotel Logo" width="130">
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container-wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Kamalesh Residency</h2>
+          <p>Follow Us</p>
+          <div class="social-row">
+            <img src="fb.webp" alt="Facebook">
+            <img src="insta.webp" alt="Instagram">
+            <img src="x.webp" alt="X">
+            <img src="youtube.webp" alt="YouTube">
+          </div>
+        </div>
+        <div>
+          <h3>Reach Us</h3>
+          <div class="reach-row">
+            <span class="material-symbols-outlined">call</span>
+            <span>+65 9344 9952</span>
+          </div>
+          <div class="reach-row">
+            <span class="material-symbols-outlined">mail</span>
+            <span>crs@kamaleshresidency.com</span>
+          </div>
+        </div>
+      </div>
+      <p class="copyright">Kamalesh Residency Pvt Ltd &copy; 2026. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const checkin = document.getElementById("checkin");
+    const checkout = document.getElementById("checkout");
+
+    function toDateValue(date) {
+      return date.toLocaleDateString("en-CA"); 
+    }
+
+    function nextDay(date) {
+      const next = new Date(date);
+      next.setDate(next.getDate() + 1);
+      return next;
+    }
+
+    function updateCheckoutLimit() {
+      if (!checkin.value) return;
+      checkout.min = toDateValue(nextDay(new Date(checkin.value + "T00:00")));
+      if (checkout.value < checkout.min) checkout.value = checkout.min;
+    }
+
+    checkin.min = checkin.value = toDateValue(new Date());
+    checkout.value = toDateValue(nextDay(new Date()));
+    updateCheckoutLimit();
+    checkin.addEventListener("change", updateCheckoutLimit);
+  </script>
+</body>
+</html>

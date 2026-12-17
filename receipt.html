@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt | Kamalesh Residency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe&family=DM+Serif+Text&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+   
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .receipt { flex: 1; padding: 40px 0; }
+    .receipt h1, .receipt h2 { font-family: "DM Serif Text", serif; color: var(--brand-primary); }
+    .receipt table { width: 100%; margin-top: 16px; border-collapse: collapse; }
+    .receipt th, .receipt td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border-subtle); }
+    .receipt tr:last-child { background: var(--bg-accent-soft); }
+    @page { size: A4; margin: 0; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+
+  <main class="container-wrap receipt">
+    <h1>Kamalesh Residency</h1>
+    <h2>Booking Receipt</h2>
+    <table id="details"></table>
+    <p class="no-print" style="margin-top:20px;">
+      <button class="btn-primary" onclick="window.print()">SAVE AS PDF</button>
+    </p>
+  </main>
+
+  <section class="contact-strip">
+    <div class="container-wrap contact-strip-inner">
+      <div>
+        <h3>Contact</h3>
+        <p><strong>Address:</strong> 28 Sentosa Gateway, Singapore 098139</p>
+        <p><strong>Phone:</strong> +65 9344 9952</p>
+      </div>
+      <img src="logo.png" alt="Kamalesh Hotel Logo" width="130">
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container-wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Kamalesh Residency</h2>
+          <p>Follow Us</p>
+          <div class="social-row">
+            <img src="fb.webp" alt="Facebook">
+            <img src="insta.webp" alt="Instagram">
+            <img src="x.webp" alt="X">
+            <img src="youtube.webp" alt="YouTube">
+          </div>
+        </div>
+        <div>
+          <h3>Reach Us</h3>
+          <div class="reach-row">
+            <span class="material-symbols-outlined">call</span>
+            <span>+65 9344 9952</span>
+          </div>
+          <div class="reach-row">
+            <span class="material-symbols-outlined">mail</span>
+            <span>crs@kamaleshresidency.com</span>
+          </div>
+        </div>
+      </div>
+      <p class="copyright">Kamalesh Residency Pvt Ltd &copy; 2026. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const id = Number(new URLSearchParams(location.search).get("id"));
+    const bookings = JSON.parse(localStorage.getItem("myBookings")) || [];
+    const booking = bookings.find(item => item.id === id);
+    const table = document.getElementById("details");
+
+    function addRow(label, value) {
+      const row = table.insertRow();
+      const heading = document.createElement("th");
+      heading.textContent = label;
+      row.appendChild(heading);
+      row.insertCell().textContent = value;
+    }
+
+    if (booking) {
+      document.title = "receipt-KR-" + booking.id;
+      addRow("Booking ID", "KR-" + booking.id);
+      addRow("Guest", booking.guest);
+      addRow("Room", booking.room);
+      addRow("Check-in", booking.checkin);
+      addRow("Check-out", booking.checkout);
+      addRow("Rooms", booking.rooms);
+      addRow("Adults", booking.adults);
+      addRow("Children", booking.children);
+      addRow("Total (incl. 5% GST)", booking.total);
+    } else {
+      addRow("Sorry", "Booking not found");
+    }
+  </script>
+</body>
+</html>

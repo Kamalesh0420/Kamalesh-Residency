@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Details | Kamalesh Residency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe&family=DM+Serif+Text&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .top-bar {
+      background-color: var(--bg-warm);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 0;
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-title {
+      font-family: "DM Serif Text", serif;
+      font-size: 1.75rem;
+      color: var(--brand-primary);
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      padding: 40px 0 64px;
+      align-items: start;
+    }
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-box h2 {
+      font-family: "DM Serif Text", serif;
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+      color: var(--brand-primary);
+    }
+    .name-row {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 10px;
+    }
+    .summary-header {
+      background: var(--bg-warm);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+    .total-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-accent-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .feedback-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    .feedback-error {
+      display: block;
+      background: #fdecec;
+      color: #9b1c1c;
+      border: 1px solid #f8b4b4;
+    }
+    .feedback-success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    @media (max-width: 860px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container-wrap top-bar-inner">
+      <div>
+        <a href="index.html" class="brand-title">KAMALESH RESIDENCY</a>
+        <p style="font-size:0.9rem;color:var(--text-muted);">Singapore</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <a href="book.html">Back to Rooms</a>
+        <a href="index.html"><img src="logo.png" alt="Kamalesh Hotel Logo" width="110"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-wrap details-grid">
+    <section class="card-box">
+      <h2>Guest Information</h2>
+      <form id="booking-form" novalidate>
+        <div class="form-group name-row">
+          <div>
+            <label for="salutation">Title</label>
+            <select id="salutation" name="salutation">
+              <option value="Mr.">Mr.</option>
+              <option value="Mrs.">Mrs.</option>
+              <option value="Ms.">Ms.</option>
+            </select>
+          </div>
+          <div>
+            <label for="guest-name">Full Name</label>
+            <input type="text" id="guest-name" name="guestName" placeholder="Enter your full name" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guest-email">Email Address</label>
+          <input type="email" id="guest-email" name="guestEmail" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guest-phone">Phone Number (10 digits)</label>
+          <input type="tel" id="guest-phone" name="guestPhone" placeholder="9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="special-request">Special Request (Optional)</label>
+          <textarea id="special-request" name="specialRequest" rows="4" placeholder="Late check-in, high floor, extra pillow..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">SAVE AND PROCEED</button>
+        <div id="form-feedback" class="feedback-msg" role="status"></div>
+        <div id="after-booking" style="margin-top:14px;" hidden>
+          <button type="button" id="receipt-btn" class="btn-primary">DOWNLOAD RECEIPT</button>
+          <p style="margin-top:10px;text-align:center;"><a href="mybooking.html" style="text-decoration:underline;">View My Bookings</a></p>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card-box">
+      <h2>Booking Summary</h2>
+      <div class="summary-header">
+        <strong id="summary-room-badge">ROOM SELECTED (1) — EXECUTIVE</strong>
+        <div id="summary-room-total" style="margin-top:4px;font-weight:700;color:var(--brand-primary);">
+          Room Total: INR 4,408.95
+        </div>
+      </div>
+
+      <h3>KAMALESH RESIDENCY SINGAPORE</h3>
+      <div class="date-row">
+        <span class="material-symbols-outlined">date_range</span>
+        <span id="summary-dates">08 Dec 2026 – 09 Dec 2026 (1 Night) | 1 Room</span>
+      </div>
+      <p id="summary-guests" style="font-size:0.92rem;color:var(--text-muted);margin-bottom:12px;">
+        Guests: 2 Adults, 0 Children
+      </p>
+
+      <div class="rate-row">
+        <span id="summary-rate-label">Base Rate (1 Night)</span>
+        <span>
+          <span id="summary-strike" class="price-strike">INR 5,999.00</span>
+          <strong id="summary-base">INR 4,199.00</strong>
+        </span>
+      </div>
+      <div class="rate-row">
+        <span>GST (5%)</span>
+        <span id="summary-gst">INR 209.95</span>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border-subtle);margin:12px 0;">
+      <div class="rate-row">
+        <span>Room Charges</span>
+        <span id="summary-charges">INR 4,408.95</span>
+      </div>
+
+      <div class="total-banner">
+        <span>GRAND TOTAL</span>
+        <span id="summary-grand-total">INR 4,408.95</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wrap">
+      <p style="text-align:center;">
+        Address: 28 Sentosa Gateway, Singapore 098139 | Phone: +65 9344 9952 | Email: reservation.singapore@kamaleshresidency.com
+      </p>
+      <p class="copyright">Kamalesh Residency Pvt Ltd &copy; 2026. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="rooms.js"></script>
+  <script src="receipt.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const roomKey = ROOMS[params.get("room")] ? params.get("room") : "executive";
+    const roomInfo = ROOMS[roomKey];
+    const roomCount = Math.max(1, parseInt(params.get("rooms") || "1", 10));
+    const adults = Math.max(1, parseInt(params.get("adults") || "2", 10));
+    const children = Math.max(0, parseInt(params.get("children") || "0", 10));
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const checkinStr = params.get("checkin") || new Date().toLocaleDateString("en-CA");
+    const checkoutStr = params.get("checkout") || tomorrow.toLocaleDateString("en-CA");
+    const d1 = new Date(checkinStr);
+    const d2 = new Date(checkoutStr);
+    const diffDays = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) || 1);
+
+    function formatINR(num) {
+      return "INR " + num.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    const strikeTotal = roomInfo.strike * diffDays * roomCount;
+    const baseTotal = roomInfo.rate * diffDays * roomCount;
+    const gstTotal = +(baseTotal * 0.05).toFixed(2);
+    const grandTotal = +(baseTotal + gstTotal).toFixed(2);
+
+    document.getElementById("summary-room-badge").textContent =
+      `ROOM SELECTED (${roomCount}) — ${roomInfo.name}`;
+    document.getElementById("summary-room-total").textContent = `Room Total: ${formatINR(grandTotal)}`;
+    document.getElementById("summary-dates").textContent =
+      `${checkinStr} – ${checkoutStr} (${diffDays} ${diffDays === 1 ? "Night" : "Nights"}) | ${roomCount} ${roomCount === 1 ? "Room" : "Rooms"}`;
+    document.getElementById("summary-guests").textContent =
+      `Guests: ${adults} ${adults === 1 ? "Adult" : "Adults"}, ${children} ${children === 1 ? "Child" : "Children"}`;
+    document.getElementById("summary-rate-label").textContent =
+      `Rate (${diffDays} ${diffDays === 1 ? "Night" : "Nights"} × ${roomCount} ${roomCount === 1 ? "Room" : "Rooms"})`;
+    document.getElementById("summary-strike").textContent = formatINR(strikeTotal);
+    document.getElementById("summary-base").textContent = formatINR(baseTotal);
+    document.getElementById("summary-gst").textContent = formatINR(gstTotal);
+    document.getElementById("summary-charges").textContent = formatINR(grandTotal);
+    document.getElementById("summary-grand-total").textContent = formatINR(grandTotal);
+
+    document.getElementById("booking-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const title = document.getElementById("salutation").value;
+      const name = document.getElementById("guest-name").value.trim();
+      const email = document.getElementById("guest-email").value.trim();
+      const phone = document.getElementById("guest-phone").value.trim();
+      const feedback = document.getElementById("form-feedback");
+
+      feedback.className = "feedback-msg";
+
+      if (!(d2 > d1) || adults + children > roomInfo.maxGuests * roomCount) {
+        feedback.textContent = "Invalid dates or too many guests. Please go back and change your choice.";
+        feedback.classList.add("feedback-error");
+        return;
+      }
+
+      if (!name || !email || !phone) {
+        feedback.textContent = "Please fill in your name, email, and phone number.";
+        feedback.classList.add("feedback-error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        feedback.textContent = "Please enter a valid email address.";
+        feedback.classList.add("feedback-error");
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(phone)) {
+        feedback.textContent = "Please enter a valid 10-digit phone number.";
+        feedback.classList.add("feedback-error");
+        return;
+      }
+const bookings = JSON.parse(localStorage.getItem("myBookings")) || [];
+const booking = {
+  id: Date.now(),
+  guest: title + " " + name,
+  room: roomInfo.name,
+  checkin: checkinStr,
+  checkout: checkoutStr,
+  rooms: roomCount,
+  adults: adults,
+  children: children,
+  total: formatINR(grandTotal)
+};
+bookings.push(booking);
+localStorage.setItem("myBookings", JSON.stringify(bookings));
+
+feedback.textContent = "Your booking is confirmed! Booking ID: KR-" + booking.id;
+document.getElementById("after-booking").hidden = false;
+document.getElementById("receipt-btn").onclick = () => downloadReceipt(booking);
+feedback.classList.add("feedback-success");
+e.target.querySelector("button").disabled = true; 
+      
+
+
+    });
+  </script>
+</body>
+</html>
